@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AR.js NFT - bb</title>
 
-  <!-- A-Frame -->
+  <!-- A-Frame (стабильная версия) -->
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
-  <!-- AR.js для NFT -->
+  <!-- AR.js для NFT (только этот скрипт, без aframe-extras) -->
   <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
 
   <style>
@@ -51,7 +51,7 @@
       smoothTolerance="0.01"
       smoothThreshold="5">
 
-      <!-- Модель kit.glb -->
+      <!-- Модель kit.glb (без animation-mixer) -->
       <a-entity
         id="model"
         gltf-model="kit.glb"
@@ -63,12 +63,7 @@
   </a-scene>
 
   <script>
-    // Скрываем загрузчик, как только маркер загрузится
-    document.querySelector('a-nft').addEventListener('loaded', function () {
-      document.querySelector('.arjs-loader').style.display = 'none';
-    });
-
-    // Если через 10 секунд не загрузилось — всё равно скрываем (чтобы не висело вечно)
+    // Принудительно скрываем загрузчик через 10 секунд
     setTimeout(function () {
       var loader = document.querySelector('.arjs-loader');
       if (loader) loader.style.display = 'none';
